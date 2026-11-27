@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>I'm Truly Sorry 🌸</title>
+    <!-- Google Fonts: Playfair Display & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           1. CSS VARIABLES & RESET (PURE WHITE & BOTANICAL FLORAL PALETTE)
+           ========================================================================== */
+        :root {
+            --bg-white: #ffffff;
+            --bg-ivory: #fffafb;
+            --blush-soft: #ffe4e6;
+            --blush-mid: #fecdd3;
+            --rose-primary: #e11d48;
+            --rose-bright: #f43f5e;
+            --rose-deep: #be123c;
+            --sage-green: #4d7c0f;
+            --sage-light: #84cc16;
+            --text-dark: #27151c;
+            --text-body: #573642;
+            --text-muted: #8f6373;
+            --card-shadow: 0 24px 60px rgba(225, 29, 72, 0.12), 0 8px 24px rgba(39, 21, 28, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--bg-white);
+            background-image:
+                radial-gradient(circle at 12% 15%, rgba(255, 228, 230, 0.72) 0%, transparent 42%),
+                radial-gradient(circle at 88% 85%, rgba(254, 205, 211, 0.55) 0%, transparent 46%),
+                radial-gradient(circle at 85% 18%, rgba(236, 252, 203, 0.45) 0%, transparent 38%),
+                radial-gradient(circle at 50% 50%, #ffffff 0%, var(--bg-ivory) 100%);
+            color: var(--text-dark);
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ==========================================================================
+           2. FLOATING BLOSSOM PETALS & FLOWER SHOWER CANVAS
+           ========================================================================== */
+        #floral-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* ==========================================================================
+           3. ENTRY SCREEN (FLORAL WAX-SEAL WHITE ENVELOPE)
+           ========================================================================== */
+        #entry-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.94) 0%, rgba(255, 245, 247, 0.98) 100%);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s;
+            padding: 24px;
+            text-align: center;
+        }
+
+        #entry-screen.hidden {
+            opacity: 0;
+            transform: scale(1.08);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .envelope-stage {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 26px;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 270px;
+            height: 178px;
+            background: linear-gradient(155deg, #ffffff 0%, #fff1f3 100%);
+            border: 1.5px solid rgba(244, 63, 94, 0.28);
+            border-radius: 20px;
+            box-shadow: 0 22px 50px rgba(225, 29, 72, 0.14), 0 6px 18px rgba(0, 0, 0, 0.04);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+            overflow: visible;
+        }
+
+        .envelope-wrapper:hover, .envelope-wrapper:active {
+            transform: scale(1.04) translateY(-3px);
+            box-shadow: 0 28px 60px rgba(225, 29, 72, 0.22), 0 10px 24px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Envelope Top Flap */
+        .envelope-flap {
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            background: linear-gradient(180deg, rgba(254, 205, 211, 0.42) 0%, rgba(255, 255, 255, 0) 65%);
+            clip-path: polygon(0 0, 50% 58%, 100% 0);
+            border-bottom: 1px solid rgba(244, 63, 94, 0.25);
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-origin: top;
+            pointer-events: none;
+        }
+
+        .envelope-wrapper.opening .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        /* Corner Floral Decorations on Envelope */
+        .env-flower-tl {
+            position: absolute;
+            top: -22px;
+            left: -22px;
+            width: 78px;
+            height: 78px;
+            z-index: 4;
+            pointer-events: none;
+            animation: swayGentle 4.5s ease-in-out infinite;
+            transform-origin: bottom right;
+        }
+
+        .env-flower-br {
+            position: absolute;
+            bottom: -22px;
+            right: -22px;
+            width: 78px;
+            height: 78px;
+            z-index: 4;
+            pointer-events: none;
+            animation: swayGentleReverse 4.8s ease-in-out infinite;
+            transform-origin: top left;
+        }
+
+        /* Rose-Pink Wax Seal */
+        .wax-seal {
+            position: relative;
+            z-index: 3;
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 30%, #fb7185 0%, #e11d48 65%, #be123c 100%);
+            box-shadow: 0 10px 25px rgba(225, 29, 72, 0.38), inset 0 2px 6px rgba(255, 255, 255, 0.55);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: heartBeat 2s infinite ease-in-out;
+        }
+
+        .wax-seal svg {
+            width: 30px;
+            height: 30px;
+            fill: #ffffff;
+            filter: drop-shadow(0 2px 4px rgba(136, 19, 55, 0.35));
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); box-shadow: 0 10px 24px rgba(225, 29, 72, 0.35); }
+            50% { transform: scale(1.1); box-shadow: 0 14px 34px rgba(244, 63, 94, 0.55); }
+        }
+
+        @keyframes swayGentle {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(6deg) scale(1.04); }
+        }
+
+        @keyframes swayGentleReverse {
+            0%, 100% { transform: rotate(180deg) scale(1); }
+            50% { transform: rotate(186deg) scale(1.04); }
+        }
+
+        .tap-hint {
+            margin-top: 22px;
+            font-size: 0.94rem;
+            letter-spacing: 0.04em;
+            color: var(--rose-deep);
+            font-weight: 500;
+            animation: floatText 2.4s infinite ease-in-out;
+        }
+
+        @keyframes floatText {
+            0%, 100% { opacity: 0.72; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(-3px); }
+        }
+
+        /* ==========================================================================
+           4. MAIN WHITE FLORAL GREETING CARD
+           ========================================================================== */
+        #card-container {
+            position: relative;
+            z-index: 10;
+            width: 92%;
+            max-width: 440px;
+            max-height: 92vh;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(254, 205, 211, 0.85);
+            border-radius: 30px;
+            padding: 36px 24px 30px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(28px) scale(0.95);
+            transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow: visible;
+        }
+
+        #card-container.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .card-scroll-inner {
+            width: 100%;
+            max-height: 84vh;
+            overflow-y: auto;
+            scrollbar-width: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card-scroll-inner::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Corner Blooming Bouquets on Main Card */
+        .card-floral-tl {
+            position: absolute;
+            top: -24px;
+            left: -20px;
+            width: 96px;
+            height: 96px;
+            z-index: 12;
+            pointer-events: none;
+            animation: swayGentle 5s ease-in-out infinite;
+            transform-origin: bottom right;
+        }
+
+        .card-floral-br {
+            position: absolute;
+            bottom: -24px;
+            right: -20px;
+            width: 96px;
+            height: 96px;
+            z-index: 12;
+            pointer-events: none;
+            animation: swayGentleReverse 5.4s ease-in-out infinite;
+            transform-origin: top left;
+        }
+
+        /* Top Floral Crest */
+        .floral-crest {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+            border: 1px solid #fecdd3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 14px;
+            box-shadow: 0 8px 20px rgba(244, 63, 94, 0.14);
+            animation: gentlePulse 3.2s ease-in-out infinite;
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-4px) scale(1.04); }
+        }
+
+        .subtitle-tag {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--sage-green);
+            margin-bottom: 6px;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .title-floral {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(2rem, 6.2vw, 2.45rem);
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--rose-primary);
+            margin-bottom: 10px;
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.85s ease, transform 0.85s ease;
+        }
+
+        .botanical-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto 18px;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .botanical-divider span.line {
+            width: 44px;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, #fda4af, transparent);
+        }
+
+        /* Staggered Apology Paragraphs */
+        .message-body {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .reveal-line {
+            font-size: 0.93rem;
+            line-height: 1.68;
+            color: var(--text-body);
+            font-weight: 400;
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-line.highlight {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: 1.03rem;
+            font-weight: 600;
+            color: var(--rose-deep);
+            background: linear-gradient(135deg, #fff1f2 0%, #fffafb 100%);
+            border-left: 3px solid var(--rose-bright);
+            border-radius: 0 14px 14px 0;
+            padding: 12px 14px;
+            text-align: left;
+            box-shadow: 0 4px 14px rgba(244, 63, 94, 0.06);
+        }
+
+        .reveal-active {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        /* Cute Pleading Feedback Toast */
+        #plead-toast {
+            min-height: 26px;
+            margin-bottom: 12px;
+            font-size: 0.86rem;
+            color: var(--rose-primary);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        #plead-toast.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ==========================================================================
+           5. INTERACTIVE FORGIVENESS BUTTONS
+           ========================================================================== */
+        .actions-wrapper {
+            position: relative;
+            width: 100%;
+            min-height: 112px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .btn {
+            width: 100%;
+            max-width: 275px;
+            padding: 13px 22px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, background 0.3s ease;
+        }
+
+        .btn-forgive {
+            background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+            color: #ffffff;
+            font-weight: 600;
+            box-shadow: 0 10px 24px rgba(225, 29, 72, 0.28);
+            z-index: 5;
+        }
+
+        .btn-forgive:hover, .btn-forgive:active {
+            transform: scale(1.04);
+            box-shadow: 0 14px 30px rgba(225, 29, 72, 0.38);
+        }
+
+        .btn-mad {
+            background: #ffffff;
+            color: var(--text-muted);
+            border: 1.5px solid #fecdd3;
+            font-size: 0.88rem;
+            padding: 11px 20px;
+            position: relative;
+            z-index: 4;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .btn-mad:hover {
+            background: #fff1f2;
+            color: var(--rose-primary);
+            border-color: #fda4af;
+        }
+
+        /* ==========================================================================
+           6. CELEBRATION / THANK YOU OVERLAY STATE
+           ========================================================================== */
+        #celebration-view {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 6px;
+            animation: bloomIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes bloomIn {
+            0% { opacity: 0; transform: scale(0.86); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .celebration-bouquet {
+            font-size: 3.3rem;
+            margin-bottom: 12px;
+            animation: heartBeat 1.8s infinite ease-in-out;
+        }
+
+        .celebration-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.95rem;
+            font-weight: 700;
+            color: var(--rose-primary);
+            margin-bottom: 10px;
+        }
+
+        .celebration-text {
+            font-size: 0.96rem;
+            line-height: 1.7;
+            color: var(--text-body);
+            font-weight: 400;
+            margin-bottom: 22px;
+        }
+
+        .btn-replay {
+            background: #fff1f2;
+            border: 1.5px solid #fda4af;
+            color: var(--rose-deep);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-replay:hover {
+            background: #ffe4e6;
+            transform: scale(1.04);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Blossom Petals & Flower Shower Canvas -->
+    <canvas id="floral-canvas"></canvas>
+
+    <!-- ======================================================================
+         SCREEN 1: FLORAL WAX-SEAL WHITE ENVELOPE
+         ====================================================================== -->
+    <div id="entry-screen">
+        <div class="envelope-stage">
+            <div class="envelope-wrapper" id="envelope-btn" role="button" tabindex="0" aria-label="Open Floral Apology Card">
+                <!-- Top-Left Corner Rose & Leaves SVG -->
+                <svg class="env-flower-tl" viewBox="0 0 120 120" fill="none">
+                    <!-- Sage Leaves -->
+                    <path d="M58 55 C42 30, 15 32, 12 52 C28 58, 45 60, 58 55 Z" fill="#84cc16" opacity="0.75"/>
+                    <path d="M55 58 C32 68, 28 95, 48 102 C58 86, 60 70, 55 58 Z" fill="#65a30d" opacity="0.8"/>
+                    <path d="M62 50 C70 25, 95 20, 102 38 C88 48, 74 52, 62 50 Z" fill="#a3e635" opacity="0.75"/>
+                    <!-- Blooming Rose -->
+                    <circle cx="56" cy="54" r="24" fill="#fecdd3"/>
+                    <path d="M56 32 C68 32, 76 42, 74 54 C72 66, 60 74, 48 70 C36 66, 34 52, 40 42 C45 34, 50 32, 56 32 Z" fill="#fb7185"/>
+                    <path d="M56 39 C64 39, 69 46, 67 54 C65 61, 57 66, 50 63 C43 60, 42 51, 46 44 C49 40, 52 39, 56 39 Z" fill="#e11d48"/>
+                    <circle cx="55" cy="52" r="6" fill="#be123c"/>
+                    <!-- Small Cherry Blossom Accent -->
+                    <circle cx="88" cy="54" r="9" fill="#ffe4e6"/>
+                    <circle cx="88" cy="54" r="3" fill="#f43f5e"/>
+                </svg>
+
+                <!-- Bottom-Right Corner Rose & Leaves SVG -->
+                <svg class="env-flower-br" viewBox="0 0 120 120" fill="none">
+                    <path d="M58 55 C42 30, 15 32, 12 52 C28 58, 45 60, 58 55 Z" fill="#84cc16" opacity="0.75"/>
+                    <path d="M55 58 C32 68, 28 95, 48 102 C58 86, 60 70, 55 58 Z" fill="#65a30d" opacity="0.8"/>
+                    <circle cx="56" cy="54" r="23" fill="#fecdd3"/>
+                    <path d="M56 33 C67 33, 75 43, 73 54 C71 65, 59 73, 48 69 C37 65, 35 51, 41 42 C46 35, 51 33, 56 33 Z" fill="#fb7185"/>
+                    <circle cx="55" cy="52" r="7" fill="#e11d48"/>
+                </svg>
+
+                <div class="envelope-flap"></div>
+
+                <!-- Beating Rose Wax Seal -->
+                <div class="wax-seal">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <p class="tap-hint">A heartfelt note for you... Tap to open 🌸</p>
+    </div>
+
+    <!-- ======================================================================
+         SCREEN 2: MAIN PURE WHITE FLORAL GREETING CARD
+         ====================================================================== -->
+    <main id="card-container">
+        <!-- Rich Corner Floral Bouquet Top-Left -->
+        <svg class="card-floral-tl" viewBox="0 0 140 140" fill="none">
+            <!-- Botanical Sage Leaves -->
+            <path d="M64 62 C44 28, 12 30, 8 56 C28 64, 48 66, 64 62 Z" fill="#84cc16" opacity="0.72"/>
+            <path d="M60 66 C30 78, 24 112, 48 120 C62 100, 65 80, 60 66 Z" fill="#4d7c0f" opacity="0.78"/>
+            <path d="M68 56 C78 24, 110 18, 118 40 C100 52, 82 58, 68 56 Z" fill="#a3e635" opacity="0.75"/>
+            <path d="M42 84 C18 86, 10 106, 26 114 C36 104, 42 94, 42 84 Z" fill="#65a30d" opacity="0.65"/>
+            <!-- Main Blooming Rose -->
+            <circle cx="62" cy="60" r="28" fill="#ffe4e6"/>
+            <path d="M62 34 C76 34, 86 46, 84 60 C82 74, 67 84, 53 79 C39 74, 36 58, 43 46 C49 36, 55 34, 62 34 Z" fill="#fda4af"/>
+            <path d="M62 41 C72 41, 79 50, 77 60 C75 70, 64 76, 54 72 C44 68, 43 56, 48 48 C52 42, 57 41, 62 41 Z" fill="#fb7185"/>
+            <path d="M62 48 C68 48, 72 54, 70 60 C68 66, 61 70, 55 67 C49 64, 49 56, 53 51 C56 48, 59 48, 62 48 Z" fill="#e11d48"/>
+            <circle cx="61" cy="58" r="5.5" fill="#be123c"/>
+            <!-- Secondary Blossom -->
+            <circle cx="102" cy="62" r="13" fill="#fecdd3"/>
+            <circle cx="102" cy="62" r="7" fill="#fb7185"/>
+            <circle cx="102" cy="62" r="3" fill="#fff1f2"/>
+            <!-- Tiny Buds -->
+            <circle cx="68" cy="100" r="8" fill="#fda4af"/>
+            <circle cx="68" cy="100" r="3.5" fill="#e11d48"/>
+        </svg>
+
+        <!-- Rich Corner Floral Bouquet Bottom-Right -->
+        <svg class="card-floral-br" viewBox="0 0 140 140" fill="none">
+            <path d="M64 62 C44 28, 12 30, 8 56 C28 64, 48 66, 64 62 Z" fill="#84cc16" opacity="0.72"/>
+            <path d="M60 66 C30 78, 24 112, 48 120 C62 100, 65 80, 60 66 Z" fill="#4d7c0f" opacity="0.78"/>
+            <path d="M68 56 C78 24, 110 18, 118 40 C100 52, 82 58, 68 56 Z" fill="#a3e635" opacity="0.75"/>
+            <circle cx="62" cy="60" r="27" fill="#ffe4e6"/>
+            <path d="M62 35 C75 35, 85 46, 83 60 C81 73, 67 83, 53 78 C40 73, 37 58, 44 46 C50 37, 56 35, 62 35 Z" fill="#fda4af"/>
+            <path d="M62 42 C71 42, 78 50, 76 60 C74 69, 64 75, 54 71 C45 67, 44 56, 49 48 C53 43, 57 42, 62 42 Z" fill="#fb7185"/>
+            <circle cx="61" cy="58" r="7" fill="#e11d48"/>
+            <circle cx="100" cy="62" r="12" fill="#fecdd3"/>
+            <circle cx="100" cy="62" r="5" fill="#f43f5e"/>
+        </svg>
+
+        <div class="card-scroll-inner">
+            <!-- Standard Apology Content -->
+            <div id="apology-content" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+                <!-- Top Blossom Icon -->
+                <div class="floral-crest">
+                    <svg width="30" height="30" viewBox="0 0 36 36" fill="none">
+                        <circle cx="18" cy="10" r="6" fill="#fda4af"/>
+                        <circle cx="25.5" cy="15.5" r="6" fill="#fb7185"/>
+                        <circle cx="22.8" cy="24.5" r="6" fill="#fda4af"/>
+                        <circle cx="13.2" cy="24.5" r="6" fill="#fb7185"/>
+                        <circle cx="10.5" cy="15.5" r="6" fill="#fda4af"/>
+                        <circle cx="18" cy="18" r="5" fill="#e11d48"/>
+                        <circle cx="18" cy="18" r="2" fill="#fef08a"/>
+                    </svg>
+                </div>
+
+                <div class="subtitle-tag" id="anim-tag">Dil Se Maafi • Sincerely Yours</div>
+                <h1 class="title-floral" id="anim-title">I'm Truly Sorry 🌸</h1>
+
+                <div class="botanical-divider" id="anim-divider">
+                    <span class="line"></span>
+                    <span style="font-size: 0.9rem;">🌷</span>
+                    <span class="line"></span>
+                </div>
+
+                <div class="message-body">
+                    <p class="reveal-line" id="line-1">
+                        Kabhi kabhi lafz kam par jaate hain, aur ghalti anjaane mein ho jaati hai...
+                    </p>
+                    <p class="reveal-line highlight" id="line-2">
+                        "Mera maqsad kabhi bhi aapka dil dukhana nahi tha. Aapki muskurahat mere liye sab se zyada ahmiyat rakhti hai."
+                    </p>
+                    <p class="reveal-line" id="line-3">
+                        Please mujhe maaf kar dein, aur ek nayi shuruat ka mauqa dein.
+                    </p>
+                </div>
+
+                <!-- Cute Pleading Feedback Toast -->
+                <div id="plead-toast"></div>
+
+                <!-- Interactive Forgiveness Buttons -->
+                <div class="actions-wrapper" id="anim-actions">
+                    <button class="btn btn-forgive" id="forgive-btn">
+                        <span>Yes, I Forgive You 🌸</span>
+                    </button>
+                    <button class="btn btn-mad" id="mad-btn">
+                        <span>Still Mad? 🥺</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Celebration Thank-You View -->
+            <div id="celebration-view">
+                <div class="celebration-bouquet">💐🌸💖</div>
+                <h2 class="celebration-title">Thank You!</h2>
+                <p class="celebration-text">
+                    Thank You! Aapki maafi ne mera din bana diya 💖🌷
+                </p>
+                <button class="btn-replay" id="replay-btn">Phir Se Parhein 🌸</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- ======================================================================
+         7. INTERACTIVE LOGIC & FLORAL PETAL / BLOSSOM SHOWER ENGINE
+         ====================================================================== -->
+    <script>
+        (function () {
+            /* ------------------------------------------------------------------
+               A. CANVAS FLOATING BLOSSOM PETALS & FLOWER SHOWER ENGINE
+               ------------------------------------------------------------------ */
+            const canvas = document.getElementById('floral-canvas');
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const ambientPetals = [];
+            const burstFlowers = [];
+            const ambientCount = Math.min(34, Math.floor((width * height) / 18000));
+
+            const petalColors = ['#fecdd3', '#fda4af', '#ffe4e6', '#fbcfe8', '#fed7aa'];
+
+            // Drifting Soft Pink & Peach Blossom Petals
+            class AmbientPetal {
+                constructor() {
+                    this.reset(true);
+                }
+                reset(initial = false) {
+                    this.x = Math.random() * width;
+                    this.y = initial ? Math.random() * height : -25;
+                    this.size = Math.random() * 6 + 4.5;
+                    this.speedY = Math.random() * 0.75 + 0.35;
+                    this.speedX = (Math.random() - 0.5) * 0.55;
+                    this.swayPhase = Math.random() * Math.PI * 2;
+                    this.swaySpeed = Math.random() * 0.025 + 0.012;
+                    this.rotation = Math.random() * Math.PI * 2;
+                    this.rotSpeed = (Math.random() - 0.5) * 0.03;
+                    this.alpha = Math.random() * 0.55 + 0.35;
+                    this.color = petalColors[Math.floor(Math.random() * petalColors.length)];
+                    this.isMiniFlower = Math.random() > 0.82;
+                }
+                update() {
+                    this.y += this.speedY;
+                    this.x += this.speedX + Math.sin(this.swayPhase) * 0.55;
+                    this.swayPhase += this.swaySpeed;
+                    this.rotation += this.rotSpeed;
+                    if (this.y > height + 30) this.reset(false);
+                }
+                draw() {
+                    ctx.save();
+                    ctx.globalAlpha = this.alpha;
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.rotation);
+
+                    if (this.isMiniFlower) {
+                        drawCherryBlossom(ctx, 0, 0, this.size * 0.9, this.color);
+                    } else {
+                        drawSinglePetal(ctx, 0, 0, this.size, this.color);
+                    }
+                    ctx.restore();
+                }
+            }
+
+            // Joyful Burst Flowers & Petals on Celebration
+            class BurstFlower {
+                constructor(x, y, fromTop = false) {
+                    this.x = x;
+                    this.y = y;
+                    if (fromTop) {
+                        this.vx = (Math.random() - 0.5) * 3.5;
+                        this.vy = Math.random() * 3.2 + 1.5;
+                        this.gravity = 0.04;
+                    } else {
+                        const angle = Math.random() * Math.PI * 2;
+                        const speed = Math.random() * 7.5 + 2.5;
+                        this.vx = Math.cos(angle) * speed;
+                        this.vy = Math.sin(angle) * speed - 3.2;
+                        this.gravity = 0.13;
+                    }
+                    this.size = Math.random() * 9 + 7;
+                    this.rotation = Math.random() * Math.PI * 2;
+                    this.rotSpeed = (Math.random() - 0.5) * 0.08;
+                    this.alpha = 1;
+                    this.decay = fromTop ? 0.006 : Math.random() * 0.011 + 0.007;
+                    this.kind = Math.random() > 0.42 ? 'blossom' : (Math.random() > 0.5 ? 'heart' : 'petal');
+                    const richColors = ['#fb7185', '#f43f5e', '#fda4af', '#f9a8d4', '#e11d48'];
+                    this.color = richColors[Math.floor(Math.random() * richColors.length)];
+                }
+                update() {
+                    this.vx *= 0.985;
+                    this.vy += this.gravity;
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    this.rotation += this.rotSpeed;
+                    this.alpha -= this.decay;
+                }
+                draw() {
+                    if (this.alpha <= 0) return;
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, this.alpha);
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.rotation);
+
+                    if (this.kind === 'blossom') {
+                        drawCherryBlossom(ctx, 0, 0, this.size, this.color);
+                    } else if (this.kind === 'heart') {
+                        ctx.fillStyle = this.color;
+                        drawMiniHeart(ctx, 0, -this.size * 0.4, this.size);
+                    } else {
+                        drawSinglePetal(ctx, 0, 0, this.size, this.color);
+                    }
+                    ctx.restore();
+                }
+            }
+
+            function drawSinglePetal(context, x, y, s, color) {
+                context.fillStyle = color;
+                context.beginPath();
+                context.moveTo(x, y - s);
+                context.bezierCurveTo(x + s * 0.85, y - s * 0.35, x + s * 0.75, y + s * 0.7, x, y + s);
+                context.bezierCurveTo(x - s * 0.75, y + s * 0.7, x - s * 0.85, y - s * 0.35, x, y - s);
+                context.fill();
+            }
+
+            function drawCherryBlossom(context, x, y, radius, color) {
+                context.fillStyle = color;
+                for (let i = 0; i < 5; i++) {
+                    context.save();
+                    context.rotate((i * Math.PI * 2) / 5);
+                    context.beginPath();
+                    context.ellipse(0, -radius * 0.55, radius * 0.36, radius * 0.55, 0, 0, Math.PI * 2);
+                    context.fill();
+                    context.restore();
+                }
+                // Warm golden flower center
+                context.fillStyle = '#facc15';
+                context.beginPath();
+                context.arc(x, y, radius * 0.24, 0, Math.PI * 2);
+                context.fill();
+            }
+
+            function drawMiniHeart(context, x, y, size) {
+                context.beginPath();
+                const topCurveHeight = size * 0.3;
+                context.moveTo(x, y + topCurveHeight);
+                context.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+                context.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.35, x, y + size);
+                context.bezierCurveTo(x, y + (size + topCurveHeight) / 1.35, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+                context.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
+                context.closePath();
+                context.fill();
+            }
+
+            for (let i = 0; i < ambientCount; i++) {
+                ambientPetals.push(new AmbientPetal());
+            }
+
+            function triggerFlowerBurst(originX, originY, count = 48) {
+                for (let i = 0; i < count; i++) {
+                    burstFlowers.push(new BurstFlower(originX, originY, false));
+                }
+            }
+
+            function triggerTopFlowerShower(count = 45) {
+                for (let i = 0; i < count; i++) {
+                    const rx = Math.random() * width;
+                    const ry = -Math.random() * 140 - 10;
+                    burstFlowers.push(new BurstFlower(rx, ry, true));
+                }
+            }
+
+            function animateFloralCanvas() {
+                ctx.clearRect(0, 0, width, height);
+
+                ambientPetals.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+
+                for (let i = burstFlowers.length - 1; i >= 0; i--) {
+                    burstFlowers[i].update();
+                    burstFlowers[i].draw();
+                    if (burstFlowers[i].alpha <= 0 || burstFlowers[i].y > height + 50) {
+                        burstFlowers.splice(i, 1);
+                    }
+                }
+
+                requestAnimationFrame(animateFloralCanvas);
+            }
+            animateFloralCanvas();
+
+            /* ------------------------------------------------------------------
+               B. ENVELOPE BLOOM TRANSITION & STAGGERED LINE REVEAL
+               ------------------------------------------------------------------ */
+            const entryScreen = document.getElementById('entry-screen');
+            const envelopeBtn = document.getElementById('envelope-btn');
+            const cardContainer = document.getElementById('card-container');
+
+            const revealSequence = [
+                { el: document.getElementById('anim-tag'), delay: 280 },
+                { el: document.getElementById('anim-title'), delay: 480 },
+                { el: document.getElementById('anim-divider'), delay: 650 },
+                { el: document.getElementById('line-1'), delay: 850 },
+                { el: document.getElementById('line-2'), delay: 1350 },
+                { el: document.getElementById('line-3'), delay: 1850 },
+                { el: document.getElementById('anim-actions'), delay: 2250 }
+            ];
+
+            function openFloralCard() {
+                envelopeBtn.classList.add('opening');
+                triggerFlowerBurst(width / 2, height / 2, 32);
+
+                setTimeout(() => {
+                    entryScreen.classList.add('hidden');
+                    cardContainer.classList.add('visible');
+
+                    revealSequence.forEach(item => {
+                        setTimeout(() => {
+                            item.el.classList.add('reveal-active');
+                        }, item.delay);
+                    });
+                }, 400);
+            }
+
+            envelopeBtn.addEventListener('click', openFloralCard);
+            envelopeBtn.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') openFloralCard();
+            });
+
+            /* ------------------------------------------------------------------
+               C. PLAYFUL "STILL MAD?" & CELEBRATORY FLOWER SHOWER
+               ------------------------------------------------------------------ */
+            const forgiveBtn = document.getElementById('forgive-btn');
+            const madBtn = document.getElementById('mad-btn');
+            const pleadToast = document.getElementById('plead-toast');
+            const apologyContent = document.getElementById('apology-content');
+            const celebrationView = document.getElementById('celebration-view');
+            const replayBtn = document.getElementById('replay-btn');
+
+            const pleadingMessages = [
+                "Ek baar phir soch lein? 🥺",
+                "Itna gussa acha nahi hota 🌷",
+                "Chalein ab maan bhi jayein... 💕"
+            ];
+
+            let madAttempts = 0;
+
+            function handleMadTap() {
+                if (madAttempts >= pleadingMessages.length) {
+                    celebrateForgiveness();
+                    return;
+                }
+
+                // Display cute Urdu/Hindi pleading line
+                pleadToast.textContent = pleadingMessages[madAttempts];
+                pleadToast.classList.add('show');
+
+                // Slightly enlarge the primary forgive button
+                const scaleBoost = 1 + (madAttempts + 1) * 0.05;
+                forgiveBtn.style.transform = `scale(${scaleBoost})`;
+
+                madAttempts++;
+
+                if (madAttempts < pleadingMessages.length) {
+                    // Playful gentle dodge within safe mobile bounds
+                    const offsetX = (Math.random() - 0.5) * 84;
+                    const offsetY = (Math.random() - 0.5) * 20;
+                    madBtn.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${1 - madAttempts * 0.05})`;
+                } else {
+                    // After 3 taps, transform into 'Okay, I Forgive You! 🌸'
+                    madBtn.style.transform = 'translate(0, 0) scale(1)';
+                    madBtn.innerHTML = '<span>Okay, I Forgive You! 🌸</span>';
+                    madBtn.style.background = '#fff1f2';
+                    madBtn.style.borderColor = '#fb7185';
+                    madBtn.style.color = '#be123c';
+                    madBtn.style.fontWeight = '600';
+                }
+            }
+
+            madBtn.addEventListener('click', handleMadTap);
+
+            function celebrateForgiveness() {
+                // Screen-wide blooming flower bursts + falling shower from top
+                triggerFlowerBurst(width * 0.5, height * 0.5, 55);
+                triggerTopFlowerShower(50);
+                setTimeout(() => triggerFlowerBurst(width * 0.25, height * 0.4, 30), 220);
+                setTimeout(() => triggerFlowerBurst(width * 0.75, height * 0.4, 30), 380);
+                setTimeout(() => triggerTopFlowerShower(35), 550);
+
+                apologyContent.style.display = 'none';
+                celebrationView.style.display = 'flex';
+            }
+
+            forgiveBtn.addEventListener('click', celebrateForgiveness);
+
+            // Replay / Read Again
+            replayBtn.addEventListener('click', () => {
+                madAttempts = 0;
+                pleadToast.classList.remove('show');
+                pleadToast.textContent = '';
+                forgiveBtn.style.transform = 'scale(1)';
+                madBtn.style.transform = 'translate(0, 0) scale(1)';
+                madBtn.innerHTML = '<span>Still Mad? 🥺</span>';
+                madBtn.style.background = '#ffffff';
+                madBtn.style.borderColor = '#fecdd3';
+                madBtn.style.color = 'var(--text-muted)';
+                madBtn.style.fontWeight = '500';
+
+                celebrationView.style.display = 'none';
+                apologyContent.style.display = 'flex';
+                triggerFlowerBurst(width * 0.5, height * 0.45, 24);
+            });
+        })();
+    </script>
+</body>
+</html>
